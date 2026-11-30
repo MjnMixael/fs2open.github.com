@@ -777,7 +777,7 @@ ADE_FUNC(radarPulse, l_Object, "[color Color=nil, number DurationMs=1000, number
 	"boolean",
 	"True if the pulse started, false if the handle is invalid")
 {
-	object_h* objh;
+	object_h* objh = nullptr;
 	color clr;
 	gr_init_alphacolor(&clr, 255, 255, 255, 255);
 	int duration = RADAR_PULSE_DEFAULT_DURATION;

@@ -197,9 +197,9 @@ ADE_FUNC(renderTechModel,
 	"boolean",
 	"Whether the intel entry was rendered")
 {
-	int x1, y1, x2, y2;
+	int x1 = 0, y1 = 0, x2 = 0, y2 = 0;
 	angles rot_angles = {0.0f, 0.0f, 40.0f};
-	int idx;
+	int idx = 0;
 	float zoom = 1.3f;
 	bool lighting = true;
 	if (!ade_get_args(L, "oiiii|ffffb", l_Intelentry.Get(&idx), &x1, &y1, &x2, &y2, &rot_angles.h, &rot_angles.p, &rot_angles.b, &zoom, &lighting))
@@ -241,8 +241,8 @@ ADE_FUNC(renderTechModel2,
 	"boolean",
 	"Whether the intel entry was rendered")
 {
-	int x1, y1, x2, y2;
-	int idx;
+	int x1 = 0, y1 = 0, x2 = 0, y2 = 0;
+	int idx = 0;
 	float zoom = 1.3f;
 	matrix_h* mh = nullptr;
 	if (!ade_get_args(L, "oiiii|of", l_Intelentry.Get(&idx), &x1, &y1, &x2, &y2, l_Matrix.GetPtr(&mh), &zoom))

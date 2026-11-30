@@ -672,7 +672,7 @@ ADE_LIB_DERIV(l_Mission_CoordinatePoints, "CoordinatePoints", nullptr, "Coordina
 
 ADE_INDEXER(l_Mission_CoordinatePoints, "number/string IndexOrName", "Gets coordinate point by 1-based index or by name", "coordinatepoint", "Coordinate point handle, or invalid handle if the index or name was not found")
 {
-	const char* name;
+	const char* name = nullptr;
 	if (!ade_get_args(L, "*s", &name))
 		return ade_set_error(L, "o", l_CoordinatePoint.Set(object_h()));
 

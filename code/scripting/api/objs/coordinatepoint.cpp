@@ -20,7 +20,7 @@ ADE_VIRTVAR(Name,
 	"string",
 	"Coordinate point name, or empty string if handle is invalid")
 {
-	object_h* objh;
+	object_h* objh = nullptr;
 	const char* s = nullptr;
 	if (!ade_get_args(L, "o|s", l_CoordinatePoint.GetPtr(&objh), &s))
 		return ade_set_error(L, "s", "");
@@ -46,7 +46,7 @@ ADE_VIRTVAR(DisplayName,
 	"string",
 	"Coordinate point display name, empty if none is set or the handle is invalid")
 {
-	object_h* objh;
+	object_h* objh = nullptr;
 	const char* s = nullptr;
 	if (!ade_get_args(L, "o|s", l_CoordinatePoint.GetPtr(&objh), &s))
 		return ade_set_error(L, "s", "");
@@ -72,7 +72,7 @@ ADE_VIRTVAR(Category,
 	"string",
 	"Coordinate point category, or empty string if handle is invalid")
 {
-	object_h* objh;
+	object_h* objh = nullptr;
 	const char* s = nullptr;
 	if (!ade_get_args(L, "o|s", l_CoordinatePoint.GetPtr(&objh), &s))
 		return ade_set_error(L, "s", "");
@@ -98,7 +98,7 @@ ADE_VIRTVAR(EscortPriority,
 	"number",
 	"Escort priority, or 0 if handle is invalid")
 {
-	object_h* objh;
+	object_h* objh = nullptr;
 	int val = 0;
 	if (!ade_get_args(L, "o|i", l_CoordinatePoint.GetPtr(&objh), &val))
 		return ade_set_error(L, "i", 0);
@@ -124,7 +124,7 @@ ADE_VIRTVAR(VisibleInMission,
 	"boolean",
 	"true if visible in mission, false otherwise (also false if handle is invalid)")
 {
-	object_h* objh;
+	object_h* objh = nullptr;
 	bool val = false;
 	if (!ade_get_args(L, "o|b", l_CoordinatePoint.GetPtr(&objh), &val))
 		return ADE_RETURN_FALSE;
@@ -150,7 +150,7 @@ ADE_VIRTVAR(AlwaysRenderLabels,
 	"boolean",
 	"true if labels always render, false otherwise (also false if handle is invalid)")
 {
-	object_h* objh;
+	object_h* objh = nullptr;
 	bool val = false;
 	if (!ade_get_args(L, "o|b", l_CoordinatePoint.GetPtr(&objh), &val))
 		return ADE_RETURN_FALSE;
@@ -176,7 +176,7 @@ ADE_VIRTVAR(MultiTeam,
 	"number",
 	"Multi team value, or -1 if handle is invalid")
 {
-	object_h* objh;
+	object_h* objh = nullptr;
 	int val = -1;
 	if (!ade_get_args(L, "o|i", l_CoordinatePoint.GetPtr(&objh), &val))
 		return ade_set_error(L, "i", -1);
@@ -203,7 +203,7 @@ ADE_FUNC(addToEscortList, l_CoordinatePoint, nullptr,
 	"boolean",
 	"true if the point was added (or already on the list), false if EscortPriority is 0 / handle invalid")
 {
-	object_h* objh;
+	object_h* objh = nullptr;
 	if (!ade_get_args(L, "o", l_CoordinatePoint.GetPtr(&objh)))
 		return ADE_RETURN_FALSE;
 
@@ -223,7 +223,7 @@ ADE_FUNC(removeFromEscortList, l_CoordinatePoint, nullptr,
 	"boolean",
 	"true if a removal was issued, false if handle invalid")
 {
-	object_h* objh;
+	object_h* objh = nullptr;
 	if (!ade_get_args(L, "o", l_CoordinatePoint.GetPtr(&objh)))
 		return ADE_RETURN_FALSE;
 
