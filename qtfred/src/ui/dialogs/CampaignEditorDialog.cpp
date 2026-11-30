@@ -544,7 +544,7 @@ bool CampaignEditorDialog::questionSaveChanges()
 
 	if (reply == QMessageBox::Save) {
 		// Abort the operation if the save fails (validity errors, a canceled
-		// Save As, a write failure) — proceeding would discard the changes.
+		// Save As, a write failure); proceeding would discard the changes.
 		return doSave();
 	}
 

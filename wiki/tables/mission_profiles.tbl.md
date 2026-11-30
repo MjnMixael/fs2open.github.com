@@ -218,6 +218,7 @@ Badges show the version a field or behavior was added in. Fields without a badge
 - [$fix stale AI order state:](#fix-stale-ai-order-state)
 - [$fix subsystem path randomization on refresh:](#fix-subsystem-path-randomization-on-refresh)
 - [$fix fighterbay speed ramp:](#fix-fighterbay-speed-ramp)
+- [$fix achievability for filtered chase orders:](#fix-achievability-for-filtered-chase-orders)
 - [$ships intercept mines:](#ships-intercept-mines)
 
 </details>
@@ -244,8 +245,11 @@ If the version targeted in [game_settings.tbl](game_settings.tbl) is the one lis
 | ![FSO 25.0](https://raw.githubusercontent.com/wiki/ofp-fs2open/fs2open.github.com/images/badges/fso-25.0.svg) | `$fix avoid-shockwave bugs:`, `$purge player-issued form-on-wing after subsequent order:`, `$cancel future waves of any wing launched from an exited ship:` |
 | ![FSO 26.0](https://raw.githubusercontent.com/wiki/ofp-fs2open/fs2open.github.com/images/badges/fso-26.0.svg) | `$fix 'ignore if dead' flag:` |
 | ![FSO 26.2](https://raw.githubusercontent.com/wiki/ofp-fs2open/fs2open.github.com/images/badges/fso-26.2.svg) | `$no collision avoidance for kamikaze fighters:`, `$fix big ship waypoint completion:`, `$fix shockwave expiring before dealing damage:`, `$fix fighter/bomber AI recovers after engines repaired:`, `$fix standard strafe:`, `$fix AI target recovery:`, `$fix subsystem path randomization on refresh:`, `$fix fighterbay speed ramp:`, `$fix stale AI order state:` |
+| ![FSO 27.0](https://raw.githubusercontent.com/wiki/ofp-fs2open/fs2open.github.com/images/badges/fso-27.0.svg) | `$fix achievability for filtered chase orders:` |
 
 23.4 is a development version between 23.2 and 24.0, so a mod targeting 24.0 or later gets those flags.
+
+`$fix achievability for filtered chase orders:` is gated on 26.4 in the engine, another development version, so it is on by default for a mod targeting 26.4 or 27.0 and later.
 
 ---
 
@@ -1670,6 +1674,14 @@ Also accepted under its earlier name, `$friendly ships use AI profile countermea
 ![FSO 26.2](https://raw.githubusercontent.com/wiki/ofp-fs2open/fs2open.github.com/images/badges/fso-26.2.svg)
 
 - Fixes the slowdown of a ship flying into a fighterbay when its path first routes around the carrier: the slowdown now starts at the bay path itself, not while the ship is still flying around the hull, and never asks for more than the ship's maximum speed.
+- Syntax: ***Boolean***
+
+### $fix achievability for filtered chase orders:
+
+![FSO 27.0](https://raw.githubusercontent.com/wiki/ofp-fs2open/fs2open.github.com/images/badges/fso-27.0.svg)
+
+- When deciding whether an **ai-chase-ship-class** or **ai-chase-ship-type** order (**Attack ship class** and **Attack ship type** in the editors) can be carried out, ships the ordered ship is not allowed to attack no longer count: ships carrying the **protected** flag, and ships on a team its IFF does not list as an attackee.
+- Without this, any ship of the named class or type made the order achievable, so a ship would take the order and then find nothing it was permitted to chase.
 - Syntax: ***Boolean***
 
 ### $ships intercept mines:
