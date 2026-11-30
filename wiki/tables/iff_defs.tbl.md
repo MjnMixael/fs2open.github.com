@@ -198,7 +198,6 @@ Badges show the version a field or behavior was added in.
 
 - Optional. Goes directly after `$IFF Name:`.
 - In a modular table, edits the IFF only if it already exists, instead of creating a new one. Using it in iff_defs.tbl itself is an error.
-- **Known issue:** once one entry in a file uses `+nocreate`, every later entry in that file is treated as if it had it too, so a new IFF after it in the same file is skipped. Put new IFFs before any `+nocreate` entry, or in a separate file.
 
 ### $Colour: or $Color:
 
@@ -251,6 +250,7 @@ Badges show the version a field or behavior was added in.
 ![FSO 21.0](https://raw.githubusercontent.com/wiki/ofp-fs2open/fs2open.github.com/images/badges/fso-21.0.svg)
 
 - Which side of the hotkey screen (F3) ships of this IFF are listed under: **Friendly**, **Hostile** (or **Enemy**), or **None** to leave them off. Without it, the side follows who the IFF attacks. An unknown value logs a warning.
+- ![FSO 27.0](https://raw.githubusercontent.com/wiki/ofp-fs2open/fs2open.github.com/images/badges/fso-27.0.svg) In a modular table, leaving this out keeps the IFF's current setting instead of resetting it to the default.
 - Syntax: **String**
 
 ### $Flags:
@@ -259,6 +259,7 @@ Badges show the version a field or behavior was added in.
 
 - IFFs can have special flags assigned to them.
 - The IFF's flags are cleared before this is read, so a modular table that edits an IFF must list all of its flags again. An unknown flag logs a warning.
+- ![FSO 27.0](https://raw.githubusercontent.com/wiki/ofp-fs2open/fs2open.github.com/images/badges/fso-27.0.svg) Leaving it out of a modular table keeps the IFF's existing flags instead of clearing them.
 - Syntax: ( **"String"** ), name of the flag
   - Example: ( "support allowed" )
   - List of flags:

@@ -56,7 +56,6 @@ Badges show the version a field or behavior was added in. Fields without a badge
 - Optional. Goes directly after `$Filename:`.
 - In a modular table, edits the cutscene only if it already exists, instead of creating a new one.
 - Using it in cutscenes.tbl itself logs a warning.
-- **Known issue:** once one entry in a file uses `+nocreate`, every later entry in that file is treated as if it had it too, so a new cutscene after it in the same file is skipped. Put new cutscenes before any `+nocreate` entry, or in a separate file.
 
 ### $Name:
 
@@ -93,7 +92,7 @@ Badges show the version a field or behavior was added in. Fields without a badge
 ![FSO 3.7.4](https://raw.githubusercontent.com/wiki/ofp-fs2open/fs2open.github.com/images/badges/fso-3.7.4.svg)
 
 - Sets the cutscene to always be available in the cutscene room without needing to be viewed during the campaign.
-- Only YES has an effect: a modular table can't turn it back off with NO.
+- ![FSO 27.0](https://raw.githubusercontent.com/wiki/ofp-fs2open/fs2open.github.com/images/badges/fso-27.0.svg) A modular table can turn it back off with **NO**; before this, only YES had an effect.
   - Syntax: **Boolean**
 
 ### $Never Viewable:
@@ -101,7 +100,7 @@ Badges show the version a field or behavior was added in. Fields without a badge
 ![FSO 19.0](https://raw.githubusercontent.com/wiki/ofp-fs2open/fs2open.github.com/images/badges/fso-19.0.svg)
 
 - Sets the cutscene to never be available in the cutscene room, even if it is viewed during the campaign.
-- Only YES has an effect: a modular table can't turn it back off with NO.
+- ![FSO 27.0](https://raw.githubusercontent.com/wiki/ofp-fs2open/fs2open.github.com/images/badges/fso-27.0.svg) A modular table can turn it back off with **NO**; before this, only YES had an effect.
   - Syntax: **Boolean**
 
 ### $Custom data:
