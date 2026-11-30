@@ -3392,7 +3392,7 @@ void Fred_mission_save::save_mission_internal(const char* pathname)
 	} else if (save_props()) {
 		err = -18;
 	} else if (save_coordinate_points()) {
-		err = -19;
+		err = -20;
 	} else if (save_events()) {
 		err = -9;
 	} else if (save_goals()) {
