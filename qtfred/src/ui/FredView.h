@@ -289,6 +289,7 @@ class FredView: public QMainWindow, public IDialogProvider {
 	// Each waypoint is its own object, named Path:N; the Scene Browser's path menu copies path names.
 	static QStringList markedObjectNames();
 	void copyNamesToClipboard(const QStringList& names);
+	int selectForContextMenu(const SCP_vector<int>& members);
 	void populateCreateShipSubmenu();
 	void populateCreatePropSubmenu();
 	void openLayerManagerDialog();

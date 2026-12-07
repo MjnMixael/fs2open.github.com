@@ -1,6 +1,6 @@
 #include "mission/dialogs/ReorderDialogModel.h"
 
-#include "missioneditor/common.h"
+#include "missioneditor/slot_operations.h"
 #include "coordinate_points/coordinate_point.h"
 #include "jumpnode/jumpnode.h"
 #include "object/waypoint.h"
@@ -130,15 +130,24 @@ void ReorderDialogModel::applyMove(EditorViewport* viewport, Type type, int from
 		rotate_wing_slots(slotList, from_pos, to_pos, cfg);
 		break;
 	}
-	case Type::Props:
-		rotate_prop_slots(slotList, from_pos, to_pos);
+	case Type::Props: {
+		FredPropSlotConfig cfg;
+		rotate_prop_slots(slotList, from_pos, to_pos, cfg);
 		break;
-	case Type::WaypointLists:
-		rotate_waypoint_lists(from_pos, to_pos);
+	}
+	case Type::WaypointLists: {
+		FredWaypointConfig cfg;
+		cfg.cur_waypoint = &editor->cur_waypoint;
+		cfg.cur_waypoint_list = &editor->cur_waypoint_list;
+		cfg.cur_object_index = &editor->currentObject;
+		rotate_waypoint_lists(from_pos, to_pos, cfg);
 		break;
-	case Type::JumpNodes:
-		rotate_jump_nodes(slotList, from_pos, to_pos);
+	}
+	case Type::JumpNodes: {
+		FredJumpNodeSlotConfig cfg;
+		rotate_jump_node_slots(slotList, from_pos, to_pos, cfg);
 		break;
+	}
 	case Type::CoordinatePoints:
 		rotate_coordinate_points(from_pos, to_pos);
 		break;

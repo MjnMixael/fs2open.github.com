@@ -817,6 +817,8 @@ $Subsystem:                     engine,                 15,     0.0
 ![FSO 3.6.10](https://raw.githubusercontent.com/wiki/ofp-fs2open/fs2open.github.com/images/badges/fso-3.6.10.svg)
 
 - Sets the table entry to use template based on an existing table entry instead of creating totally new one
+- ***Caution!*** On a ship class that already exists, such as one being edited by a modular table, the template replaces the whole entry rather than merging into it, so any value the template does not set goes back to the template's own. To change only some values of an existing class, list them without `+Use Template:`.
+- ![FSO 27.0](https://raw.githubusercontent.com/wiki/ofp-fs2open/fs2open.github.com/images/badges/fso-27.0.svg) Applying a template to a ship class that already exists now logs a warning.
 - Syntax: ***String***, name of the template
 
 ### +Use Ship as Template:

@@ -9,6 +9,7 @@
 #include "prop/prop.h"
 #include "object/object.h"
 #include "mission/missiongrid.h"
+#include "utils/array_utils.h"
 
 #include <algorithm>
 #include <functional>
@@ -1510,23 +1511,14 @@ void remove_briefing_icon(brief_stage& s, int del)
 	if (del < 0 || del >= s.num_icons)
 		return;
 
-	// Remove any lines that reference the icon being deleted
-	for (int i = s.num_lines - 1; i >= 0; --i) {
-		if (s.lines[i].start_icon == del || s.lines[i].end_icon == del) {
-			for (int k = i; k + 1 < s.num_lines; ++k) {
-				s.lines[k] = s.lines[k + 1];
-			}
-			--s.num_lines;
-		}
-	}
-
-	// Reindex remaining line endpoints
+	// Remove any lines that reference the icon being deleted, and reindex the rest
+	int kept = 0;
 	for (int i = 0; i < s.num_lines; ++i) {
-		if (s.lines[i].start_icon > del)
-			--s.lines[i].start_icon;
-		if (s.lines[i].end_icon > del)
-			--s.lines[i].end_icon;
+		auto& line = s.lines[i];
+		if (array_adjust_index_for_removal(line.start_icon, del) && array_adjust_index_for_removal(line.end_icon, del))
+			s.lines[kept++] = line;
 	}
+	s.num_lines = kept;
 
 	// Shift icons down to fill the gap
 	for (int i = del; i + 1 < s.num_icons; ++i) {

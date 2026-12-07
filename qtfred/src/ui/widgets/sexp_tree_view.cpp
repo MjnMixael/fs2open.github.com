@@ -1689,8 +1689,7 @@ QStringList sexp_tree_view::validOperatorsForNode(int nodeIndex) const
 	const int parent = tree_nodes[nodeIndex].parent;
 	const int argIndex = (parent >= 0) ? _model.find_argument_number(parent, nodeIndex) : 0;
 
-	// Original behavior: compute the OPF type expected at this node
-	const int opf = _model.query_node_argument_type(nodeIndex); // handles top-level = OPF_NULL, etc.
+	const int opf = _model.query_node_argument_type(nodeIndex);
 	if (opf < 0)
 		return out;
 
@@ -1728,15 +1727,6 @@ void sexp_tree_view::openNodeEditor(QTreeWidgetItem* item)
 	if (!item || !_interface)
 		return;
 
-	// if this is the root and it's not editable, bail.
-	if (!_interface->getFlags()[TreeFlags::RootEditable] && !item->parent())
-		return;
-
-	if (item && !item->parent()) { // root only
-		beginItemEdit(item);       // sets _currently_editing + calls editItem
-		return;
-	}
-
 	// If an operator popup is already up, ignore
 	if (_opPopupActive && _opPopup && _opPopup->isVisible())
 		return;
@@ -1749,8 +1739,13 @@ void sexp_tree_view::openNodeEditor(QTreeWidgetItem* item)
 			break;
 		}
 	}
-	if (nodeIdx < 0)
+	// an item with no tree node is a root label (an event or goal name); in cue trees the root is an operator
+	if (nodeIdx < 0) {
+		if (_interface->getFlags()[TreeFlags::RootEditable]) {
+			beginItemEdit(item);
+		}
 		return;
+	}
 
 	// Operator slots (actions, bools, numbers, AI goals) take operators; every other slot is
 	// data only, so it gets the same search over its Replace Data values instead
@@ -2056,7 +2051,8 @@ void sexp_tree_view::endOperatorQuickSearch(bool confirm, bool clickedAway)
 	if (confirm && !chosenOp.isEmpty() && node >= 0 && node < static_cast<int>(tree_nodes.size())) {
 		setCurrentItemIndex(node);
 		const int op_num = get_operator_index(chosenOp.toUtf8().constData());
-		if (op_num >= 0) {
+		// typed text can name an operator of the wrong type; only the listed operators fit here
+		if (op_num >= 0 && _opAll.contains(chosenOp)) {
 			_actions.add_or_replace_operator(op_num, /*replace_flag*/ 1);
 			Q_EMIT modified();
 			if (tree_nodes[node].handle)
