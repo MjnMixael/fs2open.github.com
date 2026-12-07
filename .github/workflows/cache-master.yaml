@@ -14,6 +14,11 @@ on:
       - '.github/workflows/community-queue.yaml'
       - '.github/workflows/check-documentation.yaml'
       - '.github/workflows/publish-wiki.yaml'
+  # OFP: GitHub switches Actions off on this fork from time to time, and a push event
+  # missed while it is off is never delivered and never catches up, so the caches for
+  # that commit are simply never built. There is no event to replay for a push-only
+  # trigger, so allow a manual run instead of needing a throwaway commit on master.
+  workflow_dispatch:
 
 jobs:
   build_linux:
