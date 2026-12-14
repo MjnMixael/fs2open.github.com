@@ -5,8 +5,6 @@
 
 #include <QTimer>
 
-#include <cmath>
-
 #include <globalincs/alphacolors.h>
 #include <mission/missiongrid.h>
 #include <missioneditor/common.h>

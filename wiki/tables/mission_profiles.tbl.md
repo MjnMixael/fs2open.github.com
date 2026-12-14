@@ -250,7 +250,7 @@ If the version targeted in [game_settings.tbl](game_settings.tbl) is the one lis
 
 23.4 is a development version between 23.2 and 24.0, so a mod targeting 24.0 or later gets those flags.
 
-27.0 is ahead of the current engine version, so `$fix achievability for filtered chase orders:` and `$fix autoaim:` are off unless a mod explicitly targets 27.0 or later.
+27.0 is ahead of this engine's own version, so `$fix achievability for filtered chase orders:` and `$fix autoaim:` are off by default, and a mod cannot switch them on by targeting 27.0 either: the engine refuses to run a mod that targets a version it does not support. Until the engine reaches 27.0, set either flag explicitly in a profile to use it.
 
 ---
 

@@ -486,8 +486,8 @@ void prop_apply_replacement_textures(prop* propp)
 		for (int j = 0; j < pm->n_textures; j++) {
 			int tnum = pm->maps[j].FindTexture(tr.old_texture);
 			if (tnum > -1)
-				// new_texture_id stays owned by the prop's replacement_textures entry and can land in
-				// several slots, so each slot takes its own reference
+				// new_texture_id is cached in the prop's replacement_textures entry and reused on every
+				// later call, so this must not hand its reference over; each slot takes one of its own
 				pmi->texture_replace->reference(j * TM_NUM_TYPES + tnum, tr.new_texture_id);
 		}
 	}

@@ -977,6 +977,7 @@ public:
 	void apply_nameplate();
 	// let go of the applied nameplate bitmap (see nameplate_release)
 	void release_nameplate();
+
 	// Applies replacement textures given by filename only (e.g. a ship class's table entry), loading the bitmaps for the model instance
 	void load_and_apply_replacement_textures(const SCP_vector<texture_replace> &replacements) const;
 };

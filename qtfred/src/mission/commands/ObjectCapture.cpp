@@ -543,6 +543,10 @@ void rebuildShipPmiTextures(int shipIndex)
 				if (tnum >= 0)
 					pmi->texture_replace->reference(j * TM_NUM_TYPES + tnum, id);
 			}
+			// each slot took its own reference, so the one from loading is no longer needed
+			// (the check skips REPLACE_WITH_INVISIBLE)
+			if (id >= 0)
+				bm_release_ref(id);
 		}
 	}
 
@@ -558,7 +562,10 @@ void rebuildShipPmiTextures(int shipIndex)
 		for (const auto& tr : Fred_texture_replacements) {
 			if (!tr.from_table || stricmp(tr.ship_name, shipp.ship_name) != 0)
 				continue;
-			int id = (tr.new_texture_id != -1) ? tr.new_texture_id : load_tex(tr.new_texture);
+			// a FRED entry normally carries no loaded bitmap, so we load it ourselves; only then do we
+			// hold a reference of our own to give back below
+			const bool loaded_here = (tr.new_texture_id == -1);
+			int id = loaded_here ? load_tex(tr.new_texture) : tr.new_texture_id;
 			if (id == -1)
 				continue;
 			for (int j = 0; j < pm->n_textures; j++) {
@@ -566,6 +573,8 @@ void rebuildShipPmiTextures(int shipIndex)
 				if (tnum >= 0)
 					pmi->texture_replace->reference(j * TM_NUM_TYPES + tnum, id);
 			}
+			if (loaded_here && id >= 0)
+				bm_release_ref(id);
 		}
 	}
 
