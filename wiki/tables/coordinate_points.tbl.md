@@ -141,7 +141,7 @@ Coordinate points go in the mission file's `#Coordinate Points` section, after `
 | `+Escort Priority:` | `0` = not on the escort list. Any value above 0 puts the point on the escort list, and higher values sort higher. | `0` |
 | `+Multi Team:` | `-1` = seen by all teams. `0` or higher = seen only by that team in team-vs-team multiplayer. Single player ignores it. | `-1` |
 | `+Flags:` | Any of: `"visible_in_mission"` makes the shape draw in-game, not just in the editor, and lets the player target it with target-in-front. A point without it can't stay targeted and isn't shown on the escort list. `"always_render_labels"` makes the HUD draw the point's display name and category beside it while it's visible, even when it isn't targeted. Change them during a mission with [alter-point-flag](OFP-SEXPs#alter-point-flag). | *(none)* |
-| `+Layer:` | qtFRED view layer. Editor only. | `Default` |
+| `+Layer:` | qtFRED view layer. Editor only. A layer that is hidden, or that holds no objects at all, is recorded at mission level instead, in `$Editor Layers:` and `$Hidden Editor Layers:`; both are editor only and a mission that needs them requires 26.3. | `Default` |
 | `+Group:` | qtFRED selection groups, as a number with one bit per group (group N is bit N-1). Editor only. | *(none)* |
 
 Values outside the ranges above are clamped.

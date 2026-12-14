@@ -76,6 +76,7 @@ Badges show the version a field or behavior was added in.
 ![FSO 24.2](https://raw.githubusercontent.com/wiki/ofp-fs2open/fs2open.github.com/images/badges/fso-24.2.svg)
 
 - Adds an accessibility option to the game's options. When the player turns it on, IFFs use their `$Accessibility Color:` and `+Accessibility Sees ... As:` colors instead of the normal ones (for example, colors that are easier to tell apart for colorblind players).
+- ![FSO 27.0](https://raw.githubusercontent.com/wiki/ofp-fs2open/fs2open.github.com/images/badges/fso-27.0.svg) Briefing text tagged `$f`, `$h` or `$n` also takes the Friendly, Hostile or Neutral IFF's accessibility color, so the text matches the briefing icons beside it. The escort list preview on the HUD config screen follows the option as well.
 - Default: NO; without it the option isn't offered.
 - Syntax: **Boolean**
 

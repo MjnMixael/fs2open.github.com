@@ -250,7 +250,7 @@ If the version targeted in [game_settings.tbl](game_settings.tbl) is the one lis
 
 23.4 is a development version between 23.2 and 24.0, so a mod targeting 24.0 or later gets those flags.
 
-`$fix achievability for filtered chase orders:` and `$fix autoaim:` are gated on 27.0 in the engine, so they are on by default for a mod targeting 27.0 or later.
+27.0 is ahead of the current engine version, so `$fix achievability for filtered chase orders:` and `$fix autoaim:` are off unless a mod explicitly targets 27.0 or later.
 
 ---
 
@@ -1451,6 +1451,7 @@ Also accepted under its earlier name, `$friendly ships use AI profile countermea
 
 - Sets the distance at which the AI flies away from their target's bounding box to attempt a strafing run when attacking large ships. Setting this value higher will result in ships doing fewer longer distance strafing runs.
   - Syntax: ***Float*** (defaults to 300.0)
+- ![FSO 27.0](https://raw.githubusercontent.com/wiki/ofp-fs2open/fs2open.github.com/images/badges/fso-27.0.svg) With [$fix standard strafe:](#fix-standard-strafe) on, this is a minimum rather than the distance itself. It is pushed out as far as the ship's current speed needs in order to clear the [$strafe retreat collide time:](#strafe-retreat-collide-time) and [$strafe retreat collide distance:](#strafe-retreat-collide-distance) checks, so a fast ship does not loop back and forth past its retreat point.
 
 ### $strafe retreat collide time:
 

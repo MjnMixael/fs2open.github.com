@@ -199,7 +199,7 @@ Removes the key from each listed ship. Ships without the key are unaffected. To 
 
 ![OFP 26.3.0](https://raw.githubusercontent.com/wiki/ofp-fs2open/fs2open.github.com/images/badges/ofp-26.3.0.svg)
 
-**Category:** Change > HUD
+**Category:** Change → HUD
 
 ```
 ( radar-pulse <red> <green> <blue> <alpha> <duration> <count> <ship or wing> [<ship or wing> ...] )
@@ -268,7 +268,7 @@ The objects the texture is replaced on (the third argument onward) can include p
 
 ![OFP 26.3.0](https://raw.githubusercontent.com/wiki/ofp-fs2open/fs2open.github.com/images/badges/ofp-26.3.0.svg)
 
-These accept props as well as ships. The prop must be in the mission. A prop that hasn't spawned yet is skipped.
+Stock FSO already accepts props here. The OFP difference is that a prop that hasn't spawned yet is accepted as an argument instead of being rejected, and is then skipped: unlike [replace-texture](#replace-texture), the change is not queued and is not applied when the prop spawns. See [Props that haven't spawned yet](#props-that-havent-spawned-yet).
 
 ### Props that haven't spawned yet
 
@@ -278,4 +278,4 @@ A prop with a spawn cue exists in the mission file before it is actually in the 
 
 This applies to `prop-vanish`, `replace-texture`, the glow map operators, and the collision group operators (`add-to-collision-group`, `remove-from-collision-group`, their `-new` versions, and `get-collision-group`).
 
-The ship-or-prop arguments of the glow map and collision group operators likewise accept a ship that hasn't arrived yet.
+The ship arguments of `replace-texture`, the glow map operators and the collision group operators likewise accept a ship that hasn't arrived yet.

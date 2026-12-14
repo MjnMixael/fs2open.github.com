@@ -1354,11 +1354,13 @@ Sound when this ship collides with shields active.
 ![FSO 3.6.10](https://raw.githubusercontent.com/wiki/ofp-fs2open/fs2open.github.com/images/badges/fso-3.6.10.svg)
 
 - **+Min Lifetime:**
-  - Defines the minimum lifetime of the debris (Default value is a random number)
-  - Syntax: **''Float,** Seconds
-- '''+Max Lifetime:
-  - Defines the maximum lifetime of the debris
-  - Syntax: **''Float,** Seconds
+  - The minimum lifetime of a hull debris piece.
+  - Syntax: ***Float***, seconds
+- **+Max Lifetime:**
+  - The maximum lifetime of a hull debris piece.
+  - Syntax: ***Float***, seconds
+- With both tabled, each piece gets a random lifetime between the two.
+- ![FSO 27.0](https://raw.githubusercontent.com/wiki/ofp-fs2open/fs2open.github.com/images/badges/fso-27.0.svg) With only one of them tabled, the piece takes the standard timing first (about one piece in six lives 0.5 to 2.5 seconds and the rest stay forever), and the tabled bound then adjusts that: a min raises a short-lived piece up to it, and a max both shortens a short-lived piece and makes an otherwise-permanent piece expire at it. Previously a single bound was applied to whatever lifetime the reused debris slot happened to hold.
 - '''+Min Speed:
   - Defines the minimum speed of the debris
   - Syntax: **''Float,** Meters/second
