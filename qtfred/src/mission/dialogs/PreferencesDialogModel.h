@@ -1,5 +1,6 @@
 #pragma once
 
+#include "mission/GraphicsSettings.h"
 #include "mission/dialogs/AbstractDialogModel.h"
 #include "ui/ControlBindings.h"
 #include "ui/SyntaxColors.h"
@@ -106,6 +107,11 @@ public:
 	bool getRainbowParens() const;
 	void setRainbowParens(bool value);
 
+	// Graphics. The dialog edits a whole GraphicsSettings rather than a field at a time; the
+	// setter exists so edits still route through modify() and mark the model dirty.
+	const GraphicsSettings& getGraphics() const;
+	void setGraphics(const GraphicsSettings& value);
+
 	// Controls
 	QKeySequence getControlKey(ControlAction action) const;
 	void setControlKey(ControlAction action, const QKeySequence& sequence);
@@ -159,6 +165,8 @@ private:
 	int  _outlineLod;
 	float _labelFontScale;
 	SyntaxColorSettings _syntax;
+
+	GraphicsSettings _graphics;
 
 	// Controls
 	std::map<ControlAction, QKeySequence> _controlKeys;

@@ -5,6 +5,7 @@
 #include "CameraSexpPreview.h"
 #include "FredRenderer.h"
 #include "Editor.h"
+#include "GraphicsSettings.h"
 #include "IDialogProvider.h"
 #include "ui/ThemeMode.h"
 #include "ViewportHandle.h"
@@ -113,6 +114,9 @@ struct ViewSettings {
 	bool Highlight_selectable_subsys = false;
 	int Outline_lod = 1;
 	float Label_font_scale = 1.0f;  // multiplier applied to viewport text labels
+
+	//! Preferences > Graphics. Owns its own persistence and apply rules; see GraphicsSettings.
+	GraphicsSettings Graphics;
 
 	ViewSettings();
 };

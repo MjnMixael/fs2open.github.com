@@ -541,7 +541,7 @@ void rebuildShipPmiTextures(int shipIndex)
 			for (int j = 0; j < pm->n_textures; j++) {
 				int tnum = pm->maps[j].FindTexture(tr->old_texture);
 				if (tnum >= 0)
-					(*pmi->texture_replace)[j * TM_NUM_TYPES + tnum] = id;
+					pmi->texture_replace->reference(j * TM_NUM_TYPES + tnum, id);
 			}
 		}
 	}
@@ -564,7 +564,7 @@ void rebuildShipPmiTextures(int shipIndex)
 			for (int j = 0; j < pm->n_textures; j++) {
 				int tnum = pm->maps[j].FindTexture(tr.old_texture);
 				if (tnum >= 0)
-					(*pmi->texture_replace)[j * TM_NUM_TYPES + tnum] = id;
+					pmi->texture_replace->reference(j * TM_NUM_TYPES + tnum, id);
 			}
 		}
 	}

@@ -136,6 +136,8 @@ void BriefingEditorDialog::accept()
 			                       _viewport->editor, tr("Edit Briefing")));
 		_dialogStack->clear();
 		_fredView->undoGroup()->setActiveStack(_fredView->mainUndoStack());
+		// Must run before QDialog::accept() hides us -- see BriefingMapWidget::releaseRenderTarget().
+		_mapWidget->releaseRenderTarget();
 		QDialog::accept();
 		_viewportLock.reset(); // unlock before restoring the grid so the viewport can process controls again
 		create_default_grid(); // restore the grid back to the normal version
@@ -147,6 +149,9 @@ void BriefingEditorDialog::reject()
 	if (!_model) {
 		_dialogStack->clear();
 		_fredView->undoGroup()->setActiveStack(_fredView->mainUndoStack());
+		// Same ordering rule as below; the target is already released if accept() ran, and
+		// releaseRenderTarget() is idempotent, so this just keeps every exit path consistent.
+		_mapWidget->releaseRenderTarget();
 		QDialog::reject();
 		_viewportLock.reset();
 		create_default_grid();
@@ -157,7 +162,9 @@ void BriefingEditorDialog::reject()
 		ui->musicPackWidget->stopPlayback();
 		_dialogStack->clear();
 		_fredView->undoGroup()->setActiveStack(_fredView->mainUndoStack());
-		QDialog::reject();
+		// Must run before QDialog::reject() hides us -- see BriefingMapWidget::releaseRenderTarget().
+		_mapWidget->releaseRenderTarget();
+		QDialog::reject(); // actually close
 		_viewportLock.reset(); // unlock before restoring the grid so the viewport can process controls again
 		create_default_grid(); // restore the grid back to the normal version
 	}

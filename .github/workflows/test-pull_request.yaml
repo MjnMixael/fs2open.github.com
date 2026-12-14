@@ -94,9 +94,7 @@ jobs:
         run: $GITHUB_WORKSPACE/ci/linux/clang_tidy.sh ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }}
       - name: Process clang-tidy warnings
         if: startsWith(matrix.compiler, 'clang-')
-        uses: asarium/clang-tidy-action@v1
-        with:
-          fixesFile: clang-fixes.yaml
+        run: python3 $GITHUB_WORKSPACE/ci/linux/clang_tidy_annotate.py clang-fixes.yaml ${{ github.event.pull_request.head.sha }}
 
   build_windows:
     needs: changes # OFP
@@ -228,9 +226,7 @@ jobs:
         run: $GITHUB_WORKSPACE/ci/linux/clang_tidy.sh ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }}
       - name: Process clang-tidy warnings
         if: startsWith(matrix.compiler, 'clang')
-        uses: asarium/clang-tidy-action@v1
-        with:
-          fixesFile: clang-fixes.yaml
+        run: python3 $GITHUB_WORKSPACE/ci/linux/clang_tidy_annotate.py clang-fixes.yaml ${{ github.event.pull_request.head.sha }}
 
   # OFP: the one check the master ruleset requires. Passes when the Linux and Windows builds passed,
   # or were skipped because the PR only changes docs. Fails if either failed or was cancelled.

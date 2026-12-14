@@ -1856,12 +1856,11 @@ bool MissionEventsDialogModel::applyEventsText(const SCP_string& text, bool dryR
 	std::swap(Event_annotations, tempAnn);
 	const size_t warnBaseline = Mission_parse_warnings.size();
 
-	pause_parse();
-	reset_parse(processed.data());
-	// get_line_num() walks from Parse_text to Mp; point it at our buffer so it
-	// doesn't stride across two unrelated allocations. reset_parse only moves Mp.
-	char* savedParseText = Parse_text;
-	Parse_text = processed.data();
+	// The guard bookmarks the whole parse state and points the parser at our buffer. It
+	// bookmarks Parse_text too, which matters because get_line_num() walks from Parse_text
+	// to Mp and would otherwise stride across two unrelated allocations. Passing
+	// Current_filename keeps the parser's reported filename as it was.
+	PauseParseGuard parseGuard(processed.data(), Current_filename);
 
 	try {
 		if (!optional_string("#Events")) {
@@ -1919,8 +1918,7 @@ bool MissionEventsDialogModel::applyEventsText(const SCP_string& text, bool dryR
 		std::swap(Event_annotations, tempAnn);
 		if (Mission_parse_warnings.size() > warnBaseline)
 			Mission_parse_warnings.resize(warnBaseline);
-		Parse_text = savedParseText;
-		unpause_parse();
+		parseGuard.unpause();
 		Cmdline_noparseerrors = savedNoParseErrors;
 		throw;
 	}
@@ -1972,8 +1970,7 @@ bool MissionEventsDialogModel::applyEventsText(const SCP_string& text, bool dryR
 	// Restore the live globals and parse state.
 	std::swap(Mission_events, tempEvents);
 	std::swap(Event_annotations, tempAnn);
-	Parse_text = savedParseText;
-	unpause_parse();
+	parseGuard.unpause();
 	Cmdline_noparseerrors = savedNoParseErrors;
 
 	if (!ok || dryRun) {

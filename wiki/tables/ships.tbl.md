@@ -546,6 +546,7 @@ Badges show the version a field or behavior was added in. Fields without a badge
 - ["no impact debris"](#no-impact-debris-1)
 - ["disable all generic impact debris"](#disable-all-generic-impact-debris-1)
 - ["disable all generic explosion debris"](#disable-all-generic-explosion-debris-1)
+- ["ship trails everywhere"](#ship-trails-everywhere)
 
 **[Wing Formations](#wing-formations)**
 
@@ -4388,6 +4389,10 @@ $Engine Wash: Default1000
 ### "disable all generic explosion debris"
 
 ![FSO 25.0](https://raw.githubusercontent.com/wiki/ofp-fs2open/fs2open.github.com/images/badges/fso-25.0.svg) Turns off the tiny debris shards that are typically spawned when a ship explodes.
+
+### "ship trails everywhere"
+
+![FSO 27.0](https://raw.githubusercontent.com/wiki/ofp-fs2open/fs2open.github.com/images/badges/fso-27.0.svg) Leaves ship trails in every mission, overriding both the nebula environment and the mission's "Toggle Ship Trails" setting. The contrail speed threshold still applies, so the ship must be moving fast enough for a trail to show.
 
 ## Wing Formations
 
